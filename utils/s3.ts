@@ -37,7 +37,6 @@ export const generatePresignedUrl = async (
     Key: s3Key,
     ContentType: mimeType,
     StorageClass: "INTELLIGENT_TIERING",
-    ServerSideEncryption: "AES256",
     Metadata: {
       "uploaded-by": userId,
       "original-size": sizeBytes.toString(),

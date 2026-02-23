@@ -3,6 +3,7 @@ import cors from "cors";
 import dotenv from "dotenv";
 import cookieParser from "cookie-parser";
 import authRoutes from "./routes/user.route.ts";
+import iamgeRoutes from "./routes/image.route.ts";
 import { connectDb } from "./db/connect.ts";
 const app = express();
 dotenv.config();
@@ -31,7 +32,7 @@ app.get("/health", (req, res) => {
 });
 
 app.use("/auth", authRoutes);
-
+app.use("/images", iamgeRoutes);
 app.use((req, res) => {
   res.status(404).json({
     success: false,
